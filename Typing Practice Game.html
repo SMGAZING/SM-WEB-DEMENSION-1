@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)https://abhareeshnath.github.io/AA/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typing Practice Game</title>
+  <link rel="stylesheet" href="./Typing Practice Game_files/type.css">
+  <link rel="icon" href="abh.png">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Typing Practice Game</h1>
+    <p class="tag">Play and learn. Finish to see a detailed error report.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <label for="difficulty">Difficulty:</label>
+      <select id="difficulty" aria-label="Select difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium" selected="">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+
+      <label for="language">Language:</label>
+      <select id="language" aria-label="Select language">
+        <option value="en" selected="">English</option>
+        <option value="ml">Malayalam</option>
+        <option value="mixed">Mixed</option>
+      </select>
+
+      <label class="toggle">
+        <input type="checkbox" id="toggle-sound" checked="">
+        <span>Error sound</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-auto" checked="">
+        <span>Auto new on finish</span>
+      </label>
+
+      <button id="btn-new" class="btn primary" aria-label="New quote">New</button>
+      <button id="btn-restart" class="btn" aria-label="Restart game">Restart</button>
+      <button id="btn-task" class="btn" aria-label="Task mode">Task</button>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <div class="stat"><span id="time">119.4</span><small>s</small></div>
+      <div class="stat"><span id="wpm">0</span><small>WPM</small></div>
+      <div class="stat"><span id="accuracy">0</span><small>%</small></div>
+      <div class="stat"><span id="errors">0</span><small>errors</small></div>
+    </section>
+
+    <section class="board" aria-label="Typing board">
+      <div id="quote" class="quote" aria-label="Target text" tabindex="0"><span class="char active highlight" data-index="0">S</span><span class="char" data-index="1">y</span><span class="char" data-index="2">m</span><span class="char" data-index="3">b</span><span class="char" data-index="4">o</span><span class="char" data-index="5">l</span><span class="char" data-index="6">s</span><span class="char space" data-index="7"> </span><span class="char" data-index="8">&amp;</span><span class="char space" data-index="9"> </span><span class="char" data-index="10">p</span><span class="char" data-index="11">u</span><span class="char" data-index="12">n</span><span class="char" data-index="13">c</span><span class="char" data-index="14">t</span><span class="char" data-index="15">u</span><span class="char" data-index="16">a</span><span class="char" data-index="17">t</span><span class="char" data-index="18">i</span><span class="char" data-index="19">o</span><span class="char" data-index="20">n</span><span class="char space" data-index="21"> </span><span class="char" data-index="22">t</span><span class="char" data-index="23">e</span><span class="char" data-index="24">s</span><span class="char" data-index="25">t</span><span class="char" data-index="26">-</span><span class="char" data-index="27">f</span><span class="char" data-index="28">o</span><span class="char" data-index="29">c</span><span class="char" data-index="30">u</span><span class="char" data-index="31">s</span><span class="char" data-index="32">:</span><span class="char space" data-index="33"> </span><span class="char" data-index="34">{</span><span class="char space" data-index="35"> </span><span class="char" data-index="36">[</span><span class="char space" data-index="37"> </span><span class="char" data-index="38">(</span><span class="char space" data-index="39"> </span><span class="char" data-index="40">)</span><span class="char space" data-index="41"> </span><span class="char" data-index="42">]</span><span class="char space" data-index="43"> </span><span class="char" data-index="44">}</span><span class="char space" data-index="45"> </span><span class="char" data-index="46">!</span><span class="char space" data-index="47"> </span><span class="char" data-index="48">?</span><span class="char space" data-index="49"> </span><span class="char" data-index="50">;</span><span class="char space" data-index="51"> </span><span class="char" data-index="52">:</span><span class="char space" data-index="53"> </span><span class="char" data-index="54">—</span><span class="char space" data-index="55"> </span><span class="char" data-index="56">“</span><span class="char" data-index="57">q</span><span class="char" data-index="58">u</span><span class="char" data-index="59">o</span><span class="char" data-index="60">t</span><span class="char" data-index="61">e</span><span class="char" data-index="62">s</span><span class="char" data-index="63">”</span><span class="char" data-index="64">.</span></div>
+      <textarea id="input" class="input" rows="4" placeholder="Start typing here..." aria-label="Your typing area"></textarea>
+    </section>
+
+    <section class="help">
+      <p>Start typing to begin the timer. Wrong letters turn red. Finish to see a detailed error report.</p>
+      <div class="legend" aria-hidden="true">
+        <span class="dot ok"></span> Correct
+        <span class="dot danger"></span> Incorrect
+        <span class="dot active"></span> Active cursor
+      </div>
+    </section>
+  </main>
+
+  <dialog id="result-modal" class="modal">
+    <form method="dialog">
+      <h2>Result</h2>
+      <div class="result-grid">
+        <div><strong>Time:</strong> <span id="r-time">40.2s</span></div>
+        <div><strong>WPM:</strong> <span id="r-wpm">20</span></div>
+        <div><strong>Accuracy:</strong> <span id="r-acc">100%</span></div>
+        <div><strong>Total errors:</strong> <span id="r-err">0</span></div>
+      </div>
+      <div class="error-report">
+        <h3>Error details</h3>
+        <div id="error-table" class="error-table" aria-live="polite"><div class="error-row"><div class="col">—</div><div class="col">Perfect</div><div class="col">No errors</div></div></div>
+      </div>
+      <menu class="modal-actions">
+        <button value="close" class="btn">Close</button>
+        <button id="r-retry" class="btn primary" value="default">Retry</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <footer class="app-footer">
+    <small>Made for practice. English, Malayalam, and Mixed supported.</small>
+  </footer>
+
+  <script src="./Typing Practice Game_files/type.js.download"></script>
+
+
+
+
+</body></html>
